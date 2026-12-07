@@ -1,5 +1,5 @@
-from datetime import datetime, date
-from typing import Optional, List, Dict, Any
+from datetime import datetime
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -11,31 +11,31 @@ class TagResponse(BaseModel):
 
 class CreateTagRequest(BaseModel):
     title: str
-    emergencies_ids: Optional[List[int]]
+    emergencies_ids: list[int] | None
 
 
 class UpdateTagRequest(BaseModel):
     tag_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]
 
 
 class ShortResponse(BaseModel):
     id: int
     title: str
-    explanation: Optional[str]
+    explanation: str | None
     into_new_line: bool
 
 
 class CreateShortRequest(BaseModel):
     title: str
-    explanation: Optional[str]
+    explanation: str | None
     into_new_line: bool
-    emergencies_ids: Optional[List[int]]
+    emergencies_ids: list[int] | None
 
 
 class UpdateShortRequest(BaseModel):
     short_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]
 
 
 class RankResponse(BaseModel):
@@ -47,12 +47,12 @@ class RankResponse(BaseModel):
 class CreateRankRequest(BaseModel):
     title: str
     priority: int
-    humans_ids: Optional[List[int]]
+    humans_ids: list[int] | None
 
 
 class UpdateRankRequest(BaseModel):
     rank_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]
 
 
 class PositionResponse(BaseModel):
@@ -62,12 +62,12 @@ class PositionResponse(BaseModel):
 
 class CreatePositionRequest(BaseModel):
     title: str
-    humans_ids: Optional[List[int]]
+    humans_ids: list[int] | None
 
 
 class UpdatePositionRequest(BaseModel):
     position_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]
 
 
 class WorktypeResponse(BaseModel):
@@ -85,19 +85,19 @@ class CreateWorktypeRequest(BaseModel):
     finish_work_day: datetime
     work_day_range: int
     week_day_range: int
-    humans_ids: Optional[List[int]]
+    humans_ids: list[int] | None
 
 
 class UpdateWorktypeRequest(BaseModel):
     worktype_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]
 
 
 class HumanResponse(BaseModel):
     id: int
     title: str
-    phone_1: Optional[str]
-    phone_2: Optional[str]
+    phone_1: str | None
+    phone_2: str | None
     is_firefigher: bool
     # work_day: date
     # start_vacation: date
@@ -109,8 +109,8 @@ class HumanResponse(BaseModel):
 
 class CreateHumanRequest(BaseModel):
     title: str
-    phone_1: Optional[str]
-    phone_2: Optional[str]
+    phone_1: str | None
+    phone_2: str | None
     is_firefigher: bool
     work_day: str
     start_vacation: str
@@ -118,12 +118,12 @@ class CreateHumanRequest(BaseModel):
     rank_id: int
     position_id: int
     worktype_id: int
-    emergencies_ids: Optional[List[int]]
+    emergencies_ids: list[int] | None
 
 
 class UpdateHumanRequest(BaseModel):
     human_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]
 
 
 class EmergencyResponse(BaseModel):
@@ -137,31 +137,31 @@ class CreateEmergencyRequest(BaseModel):
     title: str
     description: str
     urgent: bool
-    tags_ids: Optional[List[int]]
-    humans_ids: Optional[List[int]]
-    shorts_ids: Optional[List[int]]
-    calls_ids: Optional[List[int]]
+    tags_ids: list[int] | None
+    humans_ids: list[int] | None
+    shorts_ids: list[int] | None
+    calls_ids: list[int] | None
 
 
 class UpdateEmergencyRequest(BaseModel):
     emergency_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]
 
 
 class CallResponse(BaseModel):
     id: int
     start: datetime
     finish: datetime
-    info: Optional[str]
+    info: str | None
 
 
 class CreateCallRequest(BaseModel):
     start: datetime
     finish: datetime
     emergency_id: int
-    info: Optional[str]
+    info: str | None
 
 
 class UpdateCallRequest(BaseModel):
     call_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]

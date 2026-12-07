@@ -1,6 +1,4 @@
-from typing import Optional, List, Dict, Any
-
-from pydantic import BaseModel, EmailStr, ConfigDict
+from pydantic import BaseModel, EmailStr
 
 
 class UserLoginRequest(BaseModel):

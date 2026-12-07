@@ -1,43 +1,36 @@
 import uuid
 from typing import Annotated, Any
 
+from authx import RequestToken
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from authx import RequestToken
 
+from core.config import auth
 from core.database import TSession
 from core.security import Role
-from core.config import auth
-from modules.users.service import UserService
 from modules.users.models import User
-
+from modules.users.service import UserService
 
 security = HTTPBearer()
 
 
 async def get_current_user(
-        session: TSession,
-        credentials: HTTPAuthorizationCredentials=Depends(security)
+    session: TSession, credentials: HTTPAuthorizationCredentials = Depends(security)
 ) -> User:
     try:
         token_string = credentials.credentials
-        token = RequestToken(token=token_string, location='headers')
+        token = RequestToken(token=token_string, location="headers")
         payload = auth.verify_token(token, verify_csrf=False)
         user_id = payload.sub
     except Exception:
-        raise HTTPException(
-            status_code=401,
-            detail='Invalid or expired access token!'
-        )
+        raise HTTPException(status_code=401, detail="Invalid or expired access token!")
 
     user_service = UserService(session)
     user = await user_service.repository.get_user(user_id=uuid.UUID(user_id))
     if user is None:
-        raise HTTPException(
-            status_code=401,
-            detail='User not found!'
-        )
+        raise HTTPException(status_code=401, detail="User not found!")
     return user
+
 
 TCurrentUser = Annotated[User, Depends(get_current_user)]
 
@@ -50,7 +43,7 @@ class RoleChecker:
         if user.role not in self.allowed_roles:
             raise HTTPException(
                 status_code=403,
-                detail='You don\'t have permission to access this resource!'
+                detail="You don't have permission to access this resource!",
             )
         return user
 

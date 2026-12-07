@@ -1,39 +1,37 @@
-# -*- coding: utf-8 -*-
-
 import time
 from contextlib import asynccontextmanager
 
+from core.database import create_db_and_tables
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from starlette.types import ASGIApp, Receive, Scope, Send
-
-from core.database import create_db_and_tables
 from modules.router import api_router
+from starlette.types import ASGIApp, Receive, Scope, Send
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await create_db_and_tables()
     yield
-    print(f'lifespan func is finished')
+    print("lifespan func is finished")
 
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(api_router)
 
 origins = [
-    '*',
+    "*",
 ]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=['*'],
-    allow_headers=['*'],
-    expose_headers=['Set-Cookie'],
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["Set-Cookie"],
 )
 
 from core.config import auth
+
 auth.handle_errors(app)
 
 
@@ -53,8 +51,9 @@ class LogRequestsMiddleware:
             if message["type"] == "http.response.start":
                 status_code = message["status"]
                 process_time = (time.perf_counter() - start_time) * 1000
-                print(f'Completed in {process_time:.2f}ms - Status: {status_code}')
+                print(f"Completed in {process_time:.2f}ms - Status: {status_code}")
             await send(message)
+
         await self.app(scope, receive, send_wrapper)
 
 

@@ -1,7 +1,6 @@
-import datetime
-from typing import Optional, List, Dict, Any
+from typing import Any
 
-from pydantic import BaseModel, EmailStr,ConfigDict
+from pydantic import BaseModel, ConfigDict, EmailStr
 
 
 class Tokens(BaseModel):
@@ -43,12 +42,12 @@ class FireDepartmentResponse(BaseModel):
 class CreateFireDepartmentRequest(BaseModel):
     title: str
     address: str
-    users_ids: Optional[List[int]]
+    users_ids: list[int] | None
 
 
 class UpdateFireDepartmentRequest(BaseModel):
     firedepartment_id: int
-    fields: Dict[str, Any]
+    fields: dict[str, Any]
 
 
 class CreateUser(BaseModel):
